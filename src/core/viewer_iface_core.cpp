@@ -10,11 +10,11 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
                      const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,
                      int emergencyTripsLeft)
                      {
-                        cout << "Location: F" << playerFloor << "-R" << playerRoom << " | Energy: " << energy << "/" << MAX_ENERGY << " | Time: " << time << "/" << MAX_TIME << " | Score: " << score << endl;
-                        cout << "Emergency Lift Trips Left: " << emergencyTripsLeft << endl;
-
                         printHeader("THE LAST TRAIN");
 
+                        cout << "Location: F" << playerFloor << "-R" << playerRoom << " | Energy: " << energy << "/" << MAX_ENERGY << " | Time: " << time << "/" << MAX_TIME << " | Score: " << score << endl;
+                        cout << "Emergency Lift Trips Left: " << emergencyTripsLeft << endl;
+                        
                         int safeCount = clampInt(inventoryCount, 0, MAX_INVENTORY_CAPACITY);
 
                         cout << "Inventory: ";
@@ -77,5 +77,52 @@ void renderRoomDetails(int floor, int room,
 
 void renderAsciiBuilding(int playerFloor, int playerRoom)
 {
-    
+    cout << "\nBUILDING LAYOUT:\n";
+
+    for (int f = NUM_FLOORS ; f >= 1 ; f--)
+    {
+        cout << "+--------+--------+--------+--------+\n";
+        
+        for (int r = 1; r <= ROOMS_PER_FLOOR; r++)
+        {
+            cout << "| ";
+
+            if (f == playerFloor && r == playerRoom)
+            {
+                cout << "[P]" << f << "-" << r << " ";
+            }
+            else
+            {
+                cout << " F" << f << "-R" << r << " ";
+            }
+        }
+        cout << "|\n";
+    }
+    cout << "+--------+--------+--------+--------+\n";
+}
+
+void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
+{
+    cout << "--- MISSION OBJECTIVES ---\n";
+
+    const char* labels[NUM_OBJECTIVES] = { "Collect Master Key", "Find Clue 4", "Find Clue 2", 
+                                        "Find Clue 7", "Unlock Maintenance Cabinet", 
+                                        "Collect Train Key", "Collect Power Fuse",
+                                        "Install Power Fuse", "Collect Lift Pass",
+                                        "Activate Lift 2", "Rescue Passenger", "Collect Cat Carrier",
+                                        "Secure Cat", "Prepare Train for Departure", "Mission Won",
+                                        "Mission Failed" };
+
+    for (int i = 0; i < NUM_OBJECTIVES; i++)
+    {
+        if (objectives[i])
+        {
+            cout << "[X] ";
+        }
+        else
+        {
+            cout << "[ ] ";
+        }
+        cout << labels[i] << "\n";
+    }
 }
