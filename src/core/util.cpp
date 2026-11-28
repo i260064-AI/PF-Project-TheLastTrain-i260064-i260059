@@ -1,6 +1,7 @@
 #include "util.h"
 #include <iostream>
 #include <iomanip>
+
 using namespace std;
 
 // Primitive helper utilities, clamping, and screen control
@@ -23,7 +24,6 @@ bool stringEquals(const char* a, const char* b)
     }
 
     int i = 0;
-
     for ( ; a[i] != '\0' && b[i] != '\0'; i++)
     {
         if (a[i] != b[i])
@@ -81,4 +81,3 @@ void clearScreen()
     cout << "\033[2J";
     cout << "\033[1;1H";
 }
-
