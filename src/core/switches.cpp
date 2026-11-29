@@ -1,5 +1,6 @@
 #include "switches.h"
 #include "state.h"
+#include "util.h"
 
 // Door lock mechanics, lifts, and cabinet verification without structures
 
@@ -55,8 +56,62 @@ bool unlockFloor3Door(const char inventory[MAX_INVENTORY_CAPACITY], int inventor
 bool installFuseControlPanel(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
                              bool objectives[NUM_OBJECTIVES], int& score)
                              {
+                                if (objectives[OBJ_FUSE_INSTALLED])
+                                {
+                                    return false; // Fuse already installed
+                                }
+
+                                int fuseIndex = -1;
+
+                                for (int i = 0; i < inventoryCount && i < MAX_INVENTORY_CAPACITY; i++)
+                                {
+                                    if (inventory[i] == ENT_FUSE)
+                                    {
+                                        fuseIndex = i;
+                                        break;
+                                    }
+                                }
+
+                                if (fuseIndex == -1)
+                                {
+                                    return false; // Fuse not found in inventory
+                                }
+
+                                for (int j = fuseIndex; j < inventoryCount - 1; j++)
+                                {
+                                    inventory[j] = inventory[j + 1];
+                                }
+
+                                inventory[inventoryCount - 1] = ENT_NONE;
+                                inventoryCount--;
+
+                                objectives[OBJ_FUSE_INSTALLED] = true;
+
+                                if (objectives[OBJ_LIFT_PASS])
+                                {
+                                    objectives[OBJ_LIFT2_ACTIVE] = true;
+                                }
                                 
+                                score = score + SCORE_INSTALL_FUSE;
+                                return true;
                              }
 
+bool verifyCabinetCode(const char* enteredCode, const bool objectives[NUM_OBJECTIVES])
+                      {
+                        if (enteredCode == nullptr)
+                        {
+                            return false;
+                        }
 
+                        if (objectives[OBJ_CABINET_UNLOCKED])
+                        {
+                            return false;
+                        }
 
+                        if (!objectives[OBJ_CLUE_4] || !objectives[OBJ_CLUE_2] || !objectives[OBJ_CLUE_7])
+                        {
+                            return false;
+                        }
+
+                        return stringEquals(enteredCode, "427");
+                      }
