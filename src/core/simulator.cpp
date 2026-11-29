@@ -554,15 +554,15 @@ void runSimulation(int& playerFloor, int& playerRoom,
                                       objectives, emergencyTripsLeft,
                                       roomEntities, entityCounts))
             {
-                if (playerFloor >= 1 && playerFloor <= NUM_FLOORS &&
+                if (playerFloor >= 1 &&playerFloor <= NUM_FLOORS &&
                     playerRoom >= 1 && playerRoom <= ROOMS_PER_FLOOR)
                 {
                     lift2Operational = objectives[OBJ_LIFT2_ACTIVE];
-                    cout << "Game loaded." << endl;
+                    cout <<"Game loaded." << endl;
                 }
                 else
                 {
-                    cout << "Invalid saved player position." << endl;
+                    cout << "Invalid saved player position" << endl;
                 }
             }
             else
@@ -600,15 +600,15 @@ void runSimulation(int& playerFloor, int& playerRoom,
 
     if (gameOver)
     {
-        cout << endl;
+        cout<<endl;
 
         if (victory)
         {
-            cout << "Mission won" << endl;
+            cout<< "Mission won"<< endl;
         }
         else
         {
-            cout << "Mission failed" << endl;
+            cout<< "Mission failed" <<endl;
         }
 
         writeGameSummaryReport("./out/game_summary.txt",

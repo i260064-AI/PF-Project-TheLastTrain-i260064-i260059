@@ -1,0 +1,22 @@
+===== THE LAST TRAIN: GAME SUMMARY =====
+Result: DEFEAT
+Final Score: 0
+Remaining Energy: 50
+Remaining Time: 0
+Objectives Completed: 1 / 16
+  Objective 1: Not completed
+  Objective 2: Not completed
+  Objective 3: Not completed
+  Objective 4: Not completed
+  Objective 5: Not completed
+  Objective 6: Not completed
+  Objective 7: Not completed
+  Objective 8: Not completed
+  Objective 9: Not completed
+  Objective 10: Not completed
+  Objective 11: Not completed
+  Objective 12: Not completed
+  Objective 13: Not completed
+  Objective 14: Not completed
+  Objective 15: Not completed
+  Objective 16: Completed
